@@ -1,0 +1,475 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="container text-center mb-5" data-animate>
+  
+  <!-- AI Badge -->
+  <div class="mx-auto mb-3"
+       style="
+         width: 80px;
+         height: 80px;
+         background: rgba(0, 198, 255, 0.12);
+         border-radius: 50%;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         box-shadow: 0 0 18px rgba(0, 198, 255, 0.3);
+       ">
+    <i class="bi bi-cpu-fill" style="font-size: 2rem; color: #00c6ff;"></i>
+  </div>
+
+  <h2 class="fw-bold text-info mb-2 hero-title">
+    AI-Powered Spam Message Analyzer
+  </h2>
+
+  <p class="text-light fs-5" style="opacity: .85;">
+    Paste any text — our machine learning engine will scan, classify, and detect risks in seconds.
+  </p>
+
+</section>
+
+<style>
+  /* Animated underline for title */
+  .hero-title {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -8px;
+    background: linear-gradient(90deg, transparent, #00c6ff, transparent);
+    animation: glowline 2s ease-in-out infinite;
+  }
+
+  @keyframes glowline {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+  }
+</style>
+
+<section class="container" data-animate>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <!-- Glass Card -->
+      <div class="glass-card p-4 p-lg-5 shadow-lg position-relative">
+
+        <!-- Floating AI Icons -->
+        <i class="bi bi-shield-lock-fill floating-icon icon-1"></i>
+        <i class="bi bi-robot floating-icon icon-2"></i>
+        <i class="bi bi-envelope-open floating-icon icon-3"></i>
+
+        <!-- AI Scan Bars -->
+        <div class="scan-bars mb-4">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+
+        <h3 class="text-info fw-semibold mb-3">Enter Your Message</h3>
+        <p class="text-light mb-4" style="opacity: .8;">
+          Paste any email, SMS or WhatsApp message here — our AI classifier will analyze it in real time.
+        </p>
+
+        <!-- ✅ FORM -->
+        <form action="/predict" method="post">
+
+          <textarea name="message"
+                    class="form-control big-textarea mb-4"
+                    placeholder="Paste message here..."
+                    required></textarea>
+
+          <!-- CTA Button -->
+          <button type="submit"
+                  class="btn btn-info w-100 py-3 fw-bold analyze-btn">
+            <i class="bi bi-search"></i> Analyze Now
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ✅ Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp .9s ease;
+}
+
+/* ✅ Floating Icons */
+.floating-icon {
+  position: absolute;
+  font-size: 2.3rem;
+  opacity: 0.25;
+  animation: floatIcon 5s infinite ease-in-out;
+}
+
+.icon-1 { top: 15px;   right: 25px;  color:#00c6ff; animation-delay: 0s; }
+.icon-2 { bottom: 20px; left: 20px; color:#8d7bff; animation-delay: 1s; }
+.icon-3 { top: 50%; left: 50%; transform: translate(120px, -80px); color:#ffffff55; animation-delay: 2s; }
+
+@keyframes floatIcon {
+  0% { transform: translateY(0); opacity: .25; }
+  50% { transform: translateY(-12px); opacity: .4; }
+  100% { transform: translateY(0); opacity: .25; }
+}
+
+/* ✅ Scan Bars */
+.scan-bars {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.scan-bars .bar {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  animation: scanPulse 1.4s infinite alternate;
+  opacity: .8;
+}
+
+.scan-bars .bar:nth-child(2) { animation-delay: .3s; }
+.scan-bars .bar:nth-child(3) { animation-delay: .6s; }
+
+@keyframes scanPulse {
+  0% { transform: scaleX(0.6); opacity: .4; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+/* ✅ Textarea Styling */
+.big-textarea {
+  height: 200px;
+  background: rgb(235, 233, 233);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 15px;
+  font-size: 1rem;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.big-textarea:focus {
+  border-color: #00c6ff;
+  box-shadow: 0 0 12px #00c6ff66;
+  background: rgb(252, 252, 252);
+}
+
+/* ✅ CTA Button */
+.analyze-btn {
+  font-size: 1.1rem;
+  border-radius: 12px;
+  transition: .3s;
+  box-shadow: 0 0 15px rgba(0,198,255,0.4);
+}
+
+.analyze-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0,198,255,0.8);
+}
+
+/* ✅ Smooth Card Entry */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+
+<!-- ============================
+      HOW THE AI WORKS (Premium)
+=============================== -->
+<section class="py-5" id="how-it-works"
+         style="background: linear-gradient(135deg, rgba(150,120,255,0.08), rgba(200,170,255,0.15));">
+
+  <div class="container text-center mb-5">
+    <h2 class="fw-bold display-6 mb-2" style="color:rgba(64, 198, 235, 0.852);">How Our AI Detects Spam</h2>
+    <p class="text-white mb-4">A fast, transparent system built for accuracy, privacy, and trust.</p>
+  </div>
+
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Step 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="ai-step-card p-4 h-100 text-center shadow-sm">
+          <div class="icon-wrap mb-3">
+            <i class="bi bi-chat-square-text-fill fs-1" style="color:rgba(13, 184, 232, 0.852);"></i>
+          </div>
+          <h4 class="fw-semibold" style="color:rgba(125, 217, 243, 0.852);">1. Analyze the Message</h4>
+          <p class="text-off-white mb-4">
+            Our AI reads the text, detects suspicious patterns, warning keywords, abnormal tone shifts, and fraud markers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="ai-step-card p-4 h-100 text-center shadow-sm">
+          <div class="icon-wrap mb-3">
+            <i class="bi bi-diagram-3-fill fs-1" style="color:rgba(13, 184, 232, 0.852);"></i>
+          </div>
+          <h4 class="fw-semibold" style="color:rgba(125, 217, 243, 0.852);">2. Compare with Spam Database</h4>
+          <p class="text-off-white mb-4">
+            The system checks thousands of scam patterns, phishing templates, and known fraud signals in milliseconds.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="ai-step-card p-4 h-100 text-center shadow-sm">
+          <div class="icon-wrap mb-3">
+            <i class="bi bi-shield-fill-check fs-1" style="color:rgba(13, 184, 232, 0.852);"></i>
+          </div>
+          <h4 class="fw-semibold" style="color:rgba(125, 217, 243, 0.852);">3. Generate Your Result</h4>
+          <p class="text-off-white mb-4">
+            You instantly receive a clean, simple report: spam score, risk level, and what actions to take next.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-step-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(120,80,255,0.15);
+  }
+
+  .ai-step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(80,40,180,0.15);
+    border-color: rgba(120,80,255,0.35);
+  }
+
+  .icon-wrap {
+    width: 70px;
+    height: 70px;
+    background: rgba(120,80,255,0.12);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-inline: auto;
+  }
+
+  #how-it-works {
+    position: relative;
+  }
+</style>
+
+
+<!-- =============================
+      LIVE SPAM EXAMPLES (Premium)
+================================= -->
+<section class="py-5" id="live-examples"
+         style="background: linear-gradient(135deg, rgba(170,140,255,0.12), rgba(220,200,255,0.18));">
+
+  <div class="container text-center mb-5">
+    <h2 class="fw-bold display-6 mb-2" style="color:rgba(64, 198, 235, 0.852);">Live Spam Examples</h2>
+    <p class="text-white mb-4">See how our AI identifies dangerous messages in real time.</p>
+  </div>
+
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Example 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="example-card p-4 h-100 shadow-sm">
+          <div class="d-flex align-items-start mb-3">
+            <i class="bi bi-exclamation-octagon-fill fs-2 me-3" style="color:#ff4f4f;"></i>
+            <h5 class="fw-semibold mb-0">High-Risk Phishing</h5>
+          </div>
+          <p class="spam-text">
+            “⚠️ Your bank account is suspended. Verify your login here immediately:
+            <span class="fake-link">secure-bank-reset.com</span>”
+          </p>
+          <div class="badge bg-danger bg-opacity-75 py-2 px-3 mt-3">
+            ⚠ High Risk — Phishing Detected
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="example-card p-4 h-100 shadow-sm">
+          <div class="d-flex align-items-start mb-3">
+            <i class="bi bi-shield-exclamation fs-2 me-3" style="color:#ff8c00;"></i>
+            <h5 class="fw-semibold mb-0">Suspicious Offer</h5>
+          </div>
+          <p class="spam-text">
+            “Congratulations! You’ve won a free iPhone. Claim your reward before midnight.”
+          </p>
+          <div class="badge bg-warning bg-opacity-75 py-2 px-3 mt-3">
+            ⚠ Medium Risk — Too Good to Be True
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="example-card p-4 h-100 shadow-sm">
+          <div class="d-flex align-items-start mb-3">
+            <i class="bi bi-info-circle-fill fs-2 me-3" style="color:#4b9cdb;"></i>
+            <h5 class="fw-semibold mb-0">Low-Risk Suspicious Pattern</h5>
+          </div>
+          <p class="spam-text">
+            “Hello, I have a business proposal for you. Please share your personal details to proceed.”
+          </p>
+          <div class="badge bg-primary bg-opacity-75 py-2 px-3 mt-3">
+            ⓘ Low Risk — Needs Manual Review
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .example-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(120,80,255,0.18);
+    transition: all 0.3s ease;
+  }
+
+  .example-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(100,60,220,0.18);
+    border-color: rgba(120,80,255,0.35);
+  }
+
+  .spam-text {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .fake-link {
+    color: #b30000;
+    font-weight: 600;
+    text-decoration: underline dotted;
+  }
+</style>
+
+<!-- =============================
+      SECURITY & PRIVACY SECTION
+================================= -->
+<section class="py-5"
+         id="security"
+         style="background: linear-gradient(135deg, rgba(120,80,255,0.10), rgba(80,60,200,0.12), rgba(90,40,150,0.15));">
+
+  <div class="container text-center mb-5">
+    <h2 class="fw-bold display-6 mb-2" style="color:rgba(64, 198, 235, 0.852);">Security & Privacy</h2>
+    <p class="text-white mb-4">
+      Your data stays protected — always. We follow industry-grade standards to ensure complete privacy.
+    </p>
+  </div>
+
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Point 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="security-box p-4 h-100 text-center">
+          <div class="icon-circle mb-3">
+            <i class="bi bi-shield-lock-fill fs-1"></i>
+          </div>
+          <h5 class="fw-semibold mb-2">End-to-End Security</h5>
+          <p class="text-muted small">
+            All scans are protected with secure handling — your messages never leave the protected environment.
+          </p>
+        </div>
+      </div>
+
+      <!-- Point 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="security-box p-4 h-100 text-center">
+          <div class="icon-circle mb-3">
+            <i class="bi bi-eye-slash-fill fs-1"></i>
+          </div>
+          <h5 class="fw-semibold mb-2">Privacy First</h5>
+          <p class="text-muted small">
+            No logs, no storage. Your input is used only for detection — never saved or shared.
+          </p>
+        </div>
+      </div>
+
+      <!-- Point 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="security-box p-4 h-100 text-center">
+          <div class="icon-circle mb-3">
+            <i class="bi bi-file-lock-fill fs-1"></i>
+          </div>
+          <h5 class="fw-semibold mb-2">Encrypted Processing</h5>
+          <p class="text-muted small">
+            Every check is processed through encrypted channels ensuring safe and tamper-proof analysis.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .security-box {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid rgba(13, 184, 232, 0.852);
+    transition: all 0.3s ease;
+  }
+
+  .security-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 40px rgba(90,40,180,0.18);
+    border-color: rgba(13, 184, 232, 0.852);
+  }
+
+  .icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin: 0 auto;
+    background: linear-gradient(140deg, rgba(13, 184, 232, 0.852), rgba(64, 198, 235, 0.852));
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(63, 195, 231, 0.852);
+    transition: 0.3s;
+  }
+
+  .security-box:hover .icon-circle {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(6, 188, 238, 0.852);
+  }
+</style>
+
+
+{% endblock %}

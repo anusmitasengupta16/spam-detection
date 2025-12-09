@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🌌 PAGE HEADER -->
+<section class="py-5 text-center" data-animate>
+  <h1 class="fw-bold display-5 text-info">Contact Us</h1>
+  <p class="text-light opacity-75 fs-5">
+    We're here to help. Reach out anytime — our AI support is always listening.
+  </p>
+</section>
+
+<!-- ✅ SUCCESS POPUP (WORKS WITH AUTO-CLOSE + CHECKMARK) -->
+<div id="successPopup" class="popup-overlay">
+  <div class="popup-box">
+
+    <div class="checkmark">
+      <svg viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="25" fill="none"/>
+        <path d="M14 27 l8 8 l16 -16" fill="none"/>
+      </svg>
+    </div>
+
+    <h4 class="text-success fw-bold mt-3">Message Sent!</h4>
+    <p>Your response has been submitted.<br>We will reach you soon!</p>
+
+  </div>
+</div>
+
+<style>
+/* ✅ Popup Background */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+/* ✅ Popup Box */
+.popup-box {
+  background: white;
+  padding: 25px 40px;
+  border-radius: 16px;
+  text-align: center;
+  animation: pop 0.35s ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ✅ Checkmark Animation */
+.checkmark svg {
+  width: 70px;
+  height: 70px;
+  stroke: #28a745;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: dash 0.9s ease forwards;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+.glass-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.45);
+  border-color: rgba(0,212,255,0.35);
+}
+
+</style>
+
+<!-- ✨ CONTACT GRID -->
+<section class="container py-4">
+  <div class="row g-4">
+
+    <!-- ✅ Contact Form -->
+    <div class="col-lg-7" data-animate>
+      <div class="glass-card p-4 p-md-5 shadow-lg">
+
+        <h3 class="fw-bold text-info mb-3">
+          <i class="bi bi-send"></i> Send us a Message
+        </h3>
+
+        <form method="POST" id="contactForm">
+          <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" name="name" class="form-control form-control-lg glass-input" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control form-control-lg glass-input" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea name="message" class="form-control form-control-lg glass-input" rows="5" required></textarea>
+          </div>
+
+          <button class="btn btn-info btn-lg px-4 fw-semibold w-100 mt-3 glow-btn">
+            <i class="bi bi-chat-dots"></i> Send Message
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- ✅ Contact Info Cards -->
+    <div class="col-lg-5" data-animate>
+
+      <div class="glass-card p-4 shadow-lg mb-4">
+        <h4 class="text-info fw-bold mb-3"><i class="bi bi-headset"></i> Support</h4>
+        <p class="mb-1"><i class="bi bi-envelope text-info"></i> support@spamdetector.ai</p>
+        <p><i class="bi bi-clock text-info"></i> Response time: <b>4-6 hours</b></p>
+      </div>
+
+      <div class="glass-card p-4 shadow-lg mb-4">
+        <h4 class="text-info fw-bold mb-3"><i class="bi bi-geo-alt"></i> Office</h4>
+        <p>Mumbai, Maharashtra<br>India – 411001</p>
+      </div>
+
+      <div class="glass-card p-4 shadow-lg">
+        <h4 class="text-info fw-bold mb-3"><i class="bi bi-phone"></i> Call Us</h4>
+        <p class="mb-1">+91 98765 43210</p>
+        <p class="text-light opacity-75">Mon–Sat • 10 AM – 7 PM</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 🌍 MAP -->
+<section class="container py-5" data-animate>
+  <h3 class="text-center text-info fw-bold mb-4">Our Location</h3>
+
+  <div class="glass-card overflow-hidden shadow-lg" style="border-radius:16px;">
+    <iframe
+      src="https://maps.google.com/maps?q=pune%20maharashtra&t=&z=13&ie=UTF8&iwloc=&output=embed"
+      width="100%" height="350" style="border:0;" allowfullscreen loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- ✅ POPUP SCRIPT (FINAL FIXED VERSION) -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("contactForm");
+  const popup = document.getElementById("successPopup");
+
+  form.addEventListener("submit", function (e) {
+
+    e.preventDefault();  // stop instant submission
+
+    popup.style.display = "flex"; // show popup
+
+    setTimeout(() => {
+      popup.style.display = "none"; // close popup
+      form.submit(); // now submit to Flask
+    }, 2200);
+
+  });
+
+});
+</script>
+
+{% endblock %}

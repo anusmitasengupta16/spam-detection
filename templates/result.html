@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ✅ PAGE HEADER -->
+<section class="py-5 text-center" data-animate>
+    <h1 class="fw-bold display-5 text-info">Spam Detection Result</h1>
+    <p class="text-light opacity-75 fs-5">
+        Your message has been analyzed using our AI models.
+    </p>
+</section>
+
+<!-- ✅ PAGE STYLE (MIRRORING OTHER PAGES) -->
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.15);
+        padding: 30px;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 20px rgba(0, 225, 255, 0.12);
+    }
+
+    .glass-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 28px rgba(0, 225, 255, 0.35);
+        border-color: rgba(0,225,255,0.35);
+    }
+
+    .model-item {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 14px;
+        padding: 18px 22px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.25s ease;
+    }
+
+    .model-item:hover {
+        background: rgba(255, 255, 255, 0.13);
+        transform: translateX(6px);
+    }
+
+    .badge {
+        font-size: 1rem;
+        padding: 10px 14px;
+    }
+
+    .btn-glow {
+        border-radius: 14px;
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: 0.25s ease;
+        border: none;
+    }
+
+    .btn-glow:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 18px rgba(0, 225, 255, 0.55);
+    }
+</style>
+
+<!-- ✅ RESULT CARD -->
+<section class="container py-4">
+    <div class="glass-card shadow-lg" data-animate>
+
+        <h3 class="fw-bold text-info mb-4 text-center">
+            <i class="bi bi-bar-chart"></i> Model Predictions
+        </h3>
+
+        <!-- ✅ Naive Bayes -->
+        <div class="model-item">
+            <span>Naive Bayes</span>
+            <span class="badge rounded-pill 
+                {% if result['Naive Bayes'] == 'Spam' %}
+                    bg-danger
+                {% else %}
+                    bg-success
+                {% endif %}
+            ">
+                {{ result['Naive Bayes'] }}
+            </span>
+        </div>
+
+        <!-- ✅ Logistic Regression -->
+        <div class="model-item">
+            <span>Logistic Regression</span>
+            <span class="badge rounded-pill 
+                {% if result['Logistic Regression'] == 'Spam' %}
+                    bg-danger
+                {% else %}
+                    bg-success
+                {% endif %}
+            ">
+                {{ result['Logistic Regression'] }}
+            </span>
+        </div>
+
+        <!-- ✅ Random Forest -->
+        <div class="model-item">
+            <span>Random Forest</span>
+            <span class="badge rounded-pill 
+                {% if result['Random Forest'] == 'Spam' %}
+                    bg-danger
+                {% else %}
+                    bg-success
+                {% endif %}
+            ">
+                {{ result['Random Forest'] }}
+            </span>
+        </div>
+
+        <!-- ✅ ACTION BUTTON -->
+        <div class="text-center mt-4">
+            <a href="/form" class="btn btn-info btn-glow">
+                <i class="bi bi-arrow-left-circle"></i> Scan Another Message
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

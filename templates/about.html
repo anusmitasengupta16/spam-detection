@@ -1,0 +1,438 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ✨ PAGE HEADER -->
+<section class="text-center py-5" data-animate>
+  <h1 class="display-4 fw-bold text-info mb-3">
+    About <span class="text-warning">SpamDetector AI</span>
+  </h1>
+  <p class="fs-5 text-light opacity-75">
+    AI-powered protection built for modern digital communication.
+  </p>
+</section>
+
+<!-- 🌟 FEATURE HIGHLIGHTS -->
+<section class="container py-5">
+  <div class="row g-4">
+
+    <div class="col-lg-4" data-animate>
+      <div class="pro-card text-center p-4">
+        <i class="bi bi-shield-lock text-info display-4"></i>
+        <h5 class="fw-bold mt-3 text-info">Advanced AI Detection</h5>
+        <p class="text-light opacity-75">
+          Multi-layer scanning with neural evaluation ensures precise spam and phishing identification.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-4" data-animate>
+      <div class="pro-card text-center p-4">
+        <i class="bi bi-cloud-check text-info display-4"></i>
+        <h5 class="fw-bold mt-3 text-info">Cloud-Powered</h5>
+        <p class="text-light opacity-75">
+          Fast, scalable cloud processing provides instant risk analysis globally.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-lg-4" data-animate>
+      <div class="pro-card text-center p-4">
+        <i class="bi bi-lock text-info display-4"></i>
+        <h5 class="fw-bold mt-3 text-info">Privacy First</h5>
+        <p class="text-light opacity-75">
+          No message is stored — everything is processed securely with end-to-end protection.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🚀 MISSION + VISION CARDS -->
+<section class="container py-5">
+  <div class="row g-4">
+
+    <div class="col-md-6" data-animate>
+      <div class="glass-card p-4 h-100">
+        <h3 class="fw-bold text-info">
+          <i class="bi bi-bullseye"></i> Our Mission
+        </h3>
+        <p class="fs-5 text-light opacity-85">
+          To protect every user from malicious messages using intelligent AI so digital communication remains safe, seamless, and trustworthy.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6" data-animate>
+      <div class="glass-card p-4 h-100">
+        <h3 class="fw-bold text-info">
+          <i class="bi bi-stars"></i> Our Vision
+        </h3>
+        <p class="fs-5 text-light opacity-85">
+          To become the world’s most reliable and intuitive spam-detection platform powered by continuous AI advancement.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    transition: 0.35s ease;
+    border-radius: 18px;
+  }
+
+  /* ✅ Hover Effect */
+  .glass-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 25px rgba(0, 195, 255, 0.25);
+  }
+</style>
+
+
+<!-- 🧠 HOW OUR AI WORKS – PREMIUM LAYOUT -->
+<section class="container py-5">
+  <h2 class="text-center fw-bold text-info mb-4" data-animate>
+    <i class="bi bi-diagram-3"></i> How Our AI Works
+  </h2>
+
+  <div class="row g-4">
+
+    <div class="col-lg-3 col-md-6" data-animate>
+      <div class="inner-card p-4 text-center">
+        <i class="bi bi-search display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">Step 1: Scan</h6>
+        <p class="text-light opacity-75">Message is scanned instantly using multi-level filters.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6" data-animate>
+      <div class="inner-card p-4 text-center">
+        <i class="bi bi-robot display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">Step 2: AI Analysis</h6>
+        <p class="text-light opacity-75">Deep-learning models analyze patterns & risk factors.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6" data-animate>
+      <div class="inner-card p-4 text-center">
+        <i class="bi bi-exclamation-diamond display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">Step 3: Detect</h6>
+        <p class="text-light opacity-75">System classifies content as Safe, Suspicious, or Dangerous.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6" data-animate>
+      <div class="inner-card p-4 text-center">
+        <i class="bi bi-check-circle display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">Step 4: Report</h6>
+        <p class="text-light opacity-75">A clear user-friendly report explains every risk element.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 📈 TIMELINE / JOURNEY -->
+<section class="container py-5">
+  <h2 class="fw-bold text-info text-center mb-5" data-animate>
+    <i class="bi bi-graph-up"></i> Our Journey
+  </h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <h5 class="text-info fw-bold">2021 – Initial Concept</h5>
+        <p class="text-light opacity-75">
+          Identified the rising threat of advanced phishing & email fraud.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <h5 class="text-info fw-bold">2022 – AI Model Training</h5>
+        <p class="text-light opacity-75">Trained early neural networks on multilingual spam datasets.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <h5 class="text-info fw-bold">2023 – Public Launch</h5>
+        <p class="text-light opacity-75">Released SpamDetector AI to users worldwide.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <h5 class="text-info fw-bold">2024 – Real-Time Engine Upgrade</h5>
+        <p class="text-light opacity-75">Introduced faster, more accurate real-time detection.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Timeline Card Hover */
+  .timeline-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 20px;
+    border-radius: 14px;
+    transition: 0.35s ease;
+  }
+
+  .timeline-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 195, 255, 0.28);
+    box-shadow: 0px 8px 20px rgba(0, 200, 255, 0.25);
+  }
+
+  /* Timeline Dot Hover Sync */
+  .timeline-item:hover .timeline-dot {
+    background: #0dcaf0;
+    box-shadow: 0 0 10px rgba(0, 195, 255, 0.9);
+    transition: 0.3s ease;
+  }
+</style>
+
+<!-- 👥 TEAM SECTION (PRO) -->
+<section class="container py-5">
+  <h2 class="fw-bold text-info text-center mb-4" data-animate>
+    <i class="bi bi-people"></i> Meet the Team
+  </h2>
+
+  <div class="row g-4">
+
+    <div class="col-lg-4 col-md-6" data-animate>
+      <div class="team-card p-4 text-center">
+        <img src="https://i.pravatar.cc/200?img=15" class="team-img mb-3" />
+        <h5 class="text-info fw-bold">Aarav Patel</h5>
+        <p class="text-light opacity-75">AI Engineer</p>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6" data-animate>
+      <div class="team-card p-4 text-center">
+        <img src="https://i.pravatar.cc/200?img=11" class="team-img mb-3" />
+        <h5 class="text-info fw-bold">Sophia Reyes</h5>
+        <p class="text-light opacity-75">Security Analyst</p>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6" data-animate>
+      <div class="team-card p-4 text-center">
+        <img src="https://i.pravatar.cc/200?img=32" class="team-img mb-3" />
+        <h5 class="text-info fw-bold">Daniel Kim</h5>
+        <p class="text-light opacity-75">Lead Developer</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Team Card Base */
+  .team-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    transition: 0.35s ease;
+  }
+
+  /* Hover Effect */
+  .team-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 195, 255, 0.25);
+    box-shadow: 0 8px 22px rgba(0, 200, 255, 0.20);
+  }
+
+  /* Team Image Styling */
+  .team-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: 0.35s ease;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Image Hover Zoom */
+  .team-card:hover .team-img {
+    transform: scale(1.07);
+    border-color: rgba(0, 195, 255, 0.35);
+    box-shadow: 0 0 12px rgba(0, 200, 255, 0.5);
+  }
+</style>
+
+<!-- ➕ ADDITIONAL PRO STYLES -->
+<style>
+  .pro-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+  }
+  .pro-card:hover { transform: translateY(-8px); }
+
+  .glass-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+  }
+
+  .inner-card {
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: 0.3s;
+  }
+  .inner-card:hover { transform: translateY(-6px); }
+
+  .timeline {
+    position: relative;
+    margin-left: 20px;
+    border-left: 2px solid rgba(255,255,255,0.2);
+    padding-left: 25px;
+  }
+  .timeline-item { position: relative; margin-bottom: 40px; }
+  .timeline-dot {
+    width: 14px; height: 14px;
+    background: #5bc0ff;
+    border-radius: 50%;
+    position: absolute;
+    left: -30px; top: 5px;
+    box-shadow: 0 0 12px #5bc0ff;
+  }
+  .timeline-card {
+    background: rgba(255,255,255,0.05);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .team-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .team-img {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 3px solid #5bc0ff;
+    box-shadow: 0 0 18px rgba(91,192,255,0.6);
+  }
+</style>
+
+<!-- 🏆 AWARDS & ACHIEVEMENTS -->
+<section class="container py-5">
+  <h2 class="fw-bold text-info text-center mb-4" data-animate>
+    <i class="bi bi-trophy"></i> Awards & Achievements
+  </h2>
+
+  <div class="row g-4">
+
+    <div class="col-md-4" data-animate>
+      <div class="award-card p-4 text-center">
+        <i class="bi bi-award-fill display-5 text-warning"></i>
+        <h5 class="fw-bold text-info mt-3">Best AI Security Tool 2024</h5>
+        <p class="text-light opacity-75">Recognized globally for outstanding accuracy and reliability.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-animate>
+      <div class="award-card p-4 text-center">
+        <i class="bi bi-star-fill display-5 text-warning"></i>
+        <h5 class="fw-bold text-info mt-3">Innovation Award</h5>
+        <p class="text-light opacity-75">Awarded for pioneering next-gen spam detection algorithms.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-animate>
+      <div class="award-card p-4 text-center">
+        <i class="bi bi-lightning-charge-fill display-5 text-warning"></i>
+        <h5 class="fw-bold text-info mt-3">Fastest Growing AI Tool</h5>
+        <p class="text-light opacity-75">Trusted by over 50,000 users in the first year of launch.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ✅ CERTIFICATIONS -->
+<section class="container py-5">
+  <h2 class="fw-bold text-info text-center mb-4" data-animate>
+    <i class="bi bi-patch-check"></i> Certifications
+  </h2>
+
+  <div class="row g-4">
+
+    <div class="col-md-3 col-6" data-animate>
+      <div class="cert-card text-center p-4">
+        <i class="bi bi-shield-lock-fill display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">ISO 27001</h6>
+        <p class="text-light opacity-50 small">Certified Information Security Management</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6" data-animate>
+      <div class="cert-card text-center p-4">
+        <i class="bi bi-shield-check display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">ISO 9001</h6>
+        <p class="text-light opacity-50 small">Global Quality Management Certified</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6" data-animate>
+      <div class="cert-card text-center p-4">
+        <i class="bi bi-file-lock2-fill display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">GDPR Compliant</h6>
+        <p class="text-light opacity-50 small">User privacy & data protection guaranteed</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6" data-animate>
+      <div class="cert-card text-center p-4">
+        <i class="bi bi-shield-shaded display-5 text-info"></i>
+        <h6 class="fw-bold text-info mt-2">SOC 2 Secure</h6>
+        <p class="text-light opacity-50 small">Security, Availability & Confidentiality</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🌟 EXTRA STYLES -->
+<style>
+  .award-card, .cert-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+  }
+  .award-card:hover, .cert-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 18px rgba(91,192,255,0.25);
+  }
+</style>
+
+
+{% endblock %}
